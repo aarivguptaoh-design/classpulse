@@ -1,0 +1,12 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "classpulse",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-01",
+  "assets": { "binding": "ASSETS", "not_found_handling": "single-page-application", "run_worker_first": ["/api/*"] },
+  "observability": { "enabled": true },
+  "upload_source_maps": true,
+  "durable_objects": { "bindings": [{ "name": "ROOMS", "class_name": "Classroom" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Classroom"] }],
+  "ai": { "binding": "AI" }
+}
